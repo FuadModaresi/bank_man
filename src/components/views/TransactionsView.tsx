@@ -14,6 +14,7 @@ import {
   TRANSACTION_TYPE_LABEL_FA,
 } from '../../utils/format';
 import { ConfirmDialog } from '../ui/ConfirmDialog';
+import { DateRangePicker } from '../ui/DateRangePicker';
 import { Modal } from '../ui/Modal';
 
 type TypeFilter = 'ALL' | TransactionType;
@@ -295,7 +296,7 @@ export function TransactionsView({
           </div>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-3">
           <select
             value={bankFilter}
             onChange={(e) => {
@@ -327,20 +328,14 @@ export function TransactionsView({
               ))}
           </select>
 
-          <input
-            type="date"
-            value={fromDate}
-            onChange={(e) => setFromDate(e.target.value)}
-            aria-label="از تاریخ"
-            className="rounded-lg border bm-input px-3 py-2 text-xs"
-          />
-
-          <input
-            type="date"
-            value={toDate}
-            onChange={(e) => setToDate(e.target.value)}
-            aria-label="تا تاریخ"
-            className="rounded-lg border bm-input px-3 py-2 text-xs"
+          <DateRangePicker
+            fromDate={fromDate}
+            toDate={toDate}
+            calendarSystem={settings.calendarSystem}
+            onChange={({ fromDate: nextFrom, toDate: nextTo }) => {
+              setFromDate(nextFrom);
+              setToDate(nextTo);
+            }}
           />
         </div>
       </section>

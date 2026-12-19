@@ -19,6 +19,7 @@ import {
 import { getShirazTheme, getThemeTokens } from './config/shirazThemes';
 import { BankManagerProvider, useBankManager } from './context/BankManagerContext';
 import { AppLogo } from './components/ui/AppLogo';
+import { ExternalServicesNav } from './components/ui/ExternalServicesNav';
 import { OfflineIndicator } from './components/ui/OfflineIndicator';
 import { PWAInstallButton } from './components/ui/PWAInstallButton';
 import { ThemePicker } from './components/ui/ThemePicker';
@@ -151,6 +152,7 @@ function BankManagerShell() {
               </button>
             );
           })}
+          <ExternalServicesNav />
         </nav>
 
         <div className="space-y-3 border-t bm-border px-5 py-4 text-xs leading-5 bm-text-muted">
@@ -211,6 +213,7 @@ function BankManagerShell() {
                   </button>
                 );
               })}
+              <ExternalServicesNav onNavigate={() => setMobileMenuOpen(false)} />
             </nav>
             <div className="space-y-2.5 border-t bm-border p-4 pb-safe">
               <button

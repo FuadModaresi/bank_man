@@ -56,6 +56,26 @@ export interface AccountIdentifier {
   readonly label?: string;
 }
 
+/**
+ * Redacted, PII-free SMS notification format profile stored on an Account.
+ * Raw SMS text, actual amounts, balances, and unmasked 16-digit PANs must NEVER be stored here.
+ */
+export interface AccountSmsFormatProfile {
+  /** Sample SMS with all numbers, amounts, balances, dates, refs, and card PANs replaced by placeholders. */
+  readonly redactedTemplate: string;
+  readonly currencyHint: CurrencyCode;
+  readonly amountLabel?: string;
+  readonly balanceLabel?: string;
+  readonly referenceLabel?: string;
+  readonly incomeKeywords: readonly string[];
+  readonly expenseKeywords: readonly string[];
+  readonly hasTimestamp: boolean;
+  readonly hasMaskedIdentifier: boolean;
+  readonly confidence: ConfidenceLevel;
+  readonly isManuallyMapped: boolean;
+  readonly updatedAt: IsoTimestamp;
+}
+
 /** Represents a user's bank account. One bank may have multiple accounts. */
 export interface Account {
   readonly id: EntityId;
@@ -70,6 +90,8 @@ export interface Account {
    */
   readonly lastSmsObservedBalanceIrr?: number;
   readonly lastSmsObservedAt?: IsoTimestamp;
+  /** Optional redacted SMS format pattern learned during account setup (no raw SMS stored). */
+  readonly smsFormatProfile?: AccountSmsFormatProfile;
   readonly isDisabled: boolean;
   readonly createdAt: IsoTimestamp;
   readonly updatedAt: IsoTimestamp;

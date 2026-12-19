@@ -2,6 +2,7 @@ import type {
   Account,
   AccountIdentifier,
   AccountRepository,
+  AccountSmsFormatProfile,
   AccountType,
   Bank,
   BankRepository,
@@ -25,6 +26,7 @@ export interface CreateAccountInput {
   readonly type: AccountType;
   readonly currency: CurrencyCode;
   readonly identifiers?: readonly Omit<AccountIdentifier, 'id'>[];
+  readonly smsFormatProfile?: AccountSmsFormatProfile;
 }
 
 export interface UpdateAccountInput {
@@ -32,6 +34,7 @@ export interface UpdateAccountInput {
   readonly type?: AccountType;
   readonly isDisabled?: boolean;
   readonly identifiers?: readonly AccountIdentifier[];
+  readonly smsFormatProfile?: AccountSmsFormatProfile | null;
 }
 
 function normalizeSenderEntry(raw: string): string {
@@ -44,6 +47,15 @@ function assertMaskedValue(value: string): void {
     throw new DomainRuleError(
       'UNMASKED_CARD_FORBIDDEN',
       'Full 16-digit card numbers (PAN) must never be stored. Store a masked identifier instead.',
+    );
+  }
+}
+
+function assertSafeSmsFormatProfile(profile: AccountSmsFormatProfile): void {
+  if (/\b\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/.test(profile.redactedTemplate)) {
+    throw new DomainRuleError(
+      'UNMASKED_CARD_FORBIDDEN',
+      'Redacted SMS template must never contain an unmasked 16-digit card number.',
     );
   }
 }
@@ -135,6 +147,10 @@ export class BankAccountService {
       };
     });
 
+    if (input.smsFormatProfile !== undefined) {
+      assertSafeSmsFormatProfile(input.smsFormatProfile);
+    }
+
     const now = this.clock.nowIso();
     const account: Account = {
       id: this.ids.nextId(),
@@ -146,6 +162,9 @@ export class BankAccountService {
       isDisabled: false,
       createdAt: now,
       updatedAt: now,
+      ...(input.smsFormatProfile !== undefined
+        ? { smsFormatProfile: input.smsFormatProfile }
+        : {}),
     };
 
     await this.deps.accounts.upsert(account);
@@ -163,13 +182,23 @@ export class BankAccountService {
         assertMaskedValue(ident.maskedValue);
       }
     }
+    if (patch.smsFormatProfile !== undefined && patch.smsFormatProfile !== null) {
+      assertSafeSmsFormatProfile(patch.smsFormatProfile);
+    }
+
+    const { smsFormatProfile: _oldProfile, ...baseExisting } = existing;
+    const nextProfile =
+      patch.smsFormatProfile === null
+        ? undefined
+        : (patch.smsFormatProfile ?? existing.smsFormatProfile);
 
     const updated: Account = {
-      ...existing,
+      ...baseExisting,
       ...(patch.title !== undefined ? { title: patch.title.trim() } : {}),
       ...(patch.type !== undefined ? { type: patch.type } : {}),
       ...(patch.isDisabled !== undefined ? { isDisabled: patch.isDisabled } : {}),
       ...(patch.identifiers !== undefined ? { identifiers: patch.identifiers } : {}),
+      ...(nextProfile !== undefined ? { smsFormatProfile: nextProfile } : {}),
       updatedAt: this.clock.nowIso(),
     };
 

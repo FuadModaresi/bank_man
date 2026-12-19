@@ -47,3 +47,4 @@ export function normalizeSmsBody(body: string): string {
 
 export * from './extractors';
 export * from './date-extractor';
+export * from './sample-analyzer';

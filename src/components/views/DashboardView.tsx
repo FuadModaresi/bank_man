@@ -257,29 +257,66 @@ export function DashboardView({ onOpenNewTransaction, onNavigate }: DashboardVie
             </button>
           </div>
           {categoryRows.length === 0 ? (
-            <p className="mt-8 text-center text-sm bm-text-subtle">داده‌ای برای دسته‌بندی وجود ندارد.</p>
+            <div className="flex h-44 flex-col items-center justify-center gap-2 text-center">
+              <p className="text-sm bm-text-subtle">داده‌ای برای دسته‌بندی وجود ندارد.</p>
+              <button
+                type="button"
+                onClick={() => onNavigate('categories')}
+                className="text-xs font-medium bm-accent-text hover:underline"
+              >
+                تنظیم دسته‌بندی‌ها
+              </button>
+            </div>
           ) : (
-            <div className="mt-4 divide-y bm-divider">
-              {categoryRows.map((row) => (
-                <div
-                  key={`${row.categoryId}-${row.type}`}
-                  className="flex items-center justify-between py-2.5 text-sm"
-                >
-                  <div>
-                    <p className="font-medium bm-text">
-                      {row.categoryId === 'UNCATEGORIZED'
-                        ? 'دسته‌بندی‌نشده'
-                        : (categoryNameById.get(row.categoryId) ?? 'حذف‌شده')}
-                    </p>
-                    <p className="text-xs bm-text-muted">
-                      {TRANSACTION_TYPE_LABEL_FA[row.type]} · {row.transactionCount} تراکنش
-                    </p>
-                  </div>
-                  <span className="tabular-nums text-xs font-medium bm-text">
-                    {money(row.totalAmountIrr)}
-                  </span>
-                </div>
-              ))}
+            <div className="mt-5 space-y-3.5">
+              {(() => {
+                const maxCatAmount = Math.max(1, ...categoryRows.map((r) => r.totalAmountIrr));
+                return categoryRows.map((row) => {
+                  const pct = Math.round((row.totalAmountIrr / maxCatAmount) * 100);
+                  const isInflow = row.type === 'INCOME' || row.type === 'REFUND';
+                  const isOutflow = row.type === 'EXPENSE' || row.type === 'FEE';
+                  return (
+                    <div key={`${row.categoryId}-${row.type}`} className="space-y-1.5">
+                      <div className="flex items-baseline justify-between gap-3 text-sm">
+                        <div className="min-w-0 truncate">
+                          <span className="font-medium bm-text">
+                            {row.categoryId === 'UNCATEGORIZED'
+                              ? 'دسته‌بندی‌نشده'
+                              : (categoryNameById.get(row.categoryId) ?? 'حذف‌شده')}
+                          </span>
+                          <span className="mr-1.5 text-xs bm-text-subtle">
+                            · {TRANSACTION_TYPE_LABEL_FA[row.type]}
+                          </span>
+                        </div>
+                        <span
+                          className={`tabular-nums text-xs font-semibold shrink-0 ${
+                            isInflow ? 'bm-positive-text' : isOutflow ? 'bm-negative-text' : 'bm-text-muted'
+                          }`}
+                        >
+                          {money(row.totalAmountIrr)}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2.5">
+                        <div className="h-1.5 flex-1 overflow-hidden rounded-xs bm-surface-muted">
+                          <div
+                            className={`h-full transition-all duration-300 ${
+                              isInflow
+                                ? 'bm-positive-bg'
+                                : isOutflow
+                                  ? 'bm-outflow-bar'
+                                  : 'bg-[var(--bm-text-subtle)]'
+                            }`}
+                            style={{ width: `${String(Math.max(pct, 3))}%` }}
+                          />
+                        </div>
+                        <span className="text-[11px] tabular-nums bm-text-subtle shrink-0">
+                          {row.transactionCount.toLocaleString('fa-IR')} مورد
+                        </span>
+                      </div>
+                    </div>
+                  );
+                });
+              })()}
             </div>
           )}
         </section>

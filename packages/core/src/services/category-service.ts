@@ -128,6 +128,77 @@ export class CategoryService {
     return updated;
   }
 
+  async updateCategory(
+    categoryId: EntityId,
+    patch: {
+      readonly nameFa?: string;
+      readonly nameEn?: string | null;
+      readonly parentId?: EntityId | null;
+      readonly sortOrder?: number;
+    },
+  ): Promise<Category> {
+    const target = await this.deps.categories.getById(categoryId);
+    if (target === null || target.deletedAt !== undefined) {
+      throw new DomainRuleError('NOT_FOUND', 'Category not found.');
+    }
+
+    const nextNameFa = patch.nameFa !== undefined ? patch.nameFa.trim() : target.nameFa;
+    if (nextNameFa.length === 0) {
+      throw new DomainRuleError('VALIDATION_ERROR', 'نام دسته‌بندی الزامی است.');
+    }
+
+    let nextParentId = target.parentId;
+    if (patch.parentId !== undefined) {
+      if (patch.parentId === null) {
+        nextParentId = undefined;
+      } else {
+        if (patch.parentId === categoryId) {
+          throw new DomainRuleError('CATEGORY_CYCLE', 'یک دسته نمی‌تواند والد خودش باشد.');
+        }
+        const all = await this.deps.categories.listAll({ includeDeleted: false });
+        const byId = new Map(all.map((c) => [c.id, c]));
+        const parent = byId.get(patch.parentId);
+        if (parent === undefined) {
+          throw new DomainRuleError('NOT_FOUND', 'دسته والد یافت نشد.');
+        }
+        if (parent.kind !== target.kind) {
+          throw new DomainRuleError('VALIDATION_ERROR', 'نوع دسته والد باید با این دسته یکسان باشد.');
+        }
+        let cursor: EntityId | undefined = parent.parentId;
+        while (cursor !== undefined) {
+          if (cursor === categoryId) {
+            throw new DomainRuleError(
+              'CATEGORY_CYCLE',
+              'انتخاب این والد باعث ایجاد حلقه در ساختار درختی می‌شود.',
+            );
+          }
+          cursor = byId.get(cursor)?.parentId;
+        }
+        nextParentId = patch.parentId;
+      }
+    }
+
+    const nextNameEn =
+      patch.nameEn === null
+        ? undefined
+        : patch.nameEn !== undefined
+          ? patch.nameEn.trim()
+          : target.nameEn;
+
+    const { parentId: _oldParent, nameEn: _oldNameEn, ...base } = target;
+    const updated: Category = {
+      ...base,
+      nameFa: nextNameFa,
+      sortOrder: patch.sortOrder ?? target.sortOrder,
+      updatedAt: this.clock.nowIso(),
+      ...(nextNameEn !== undefined && nextNameEn.length > 0 ? { nameEn: nextNameEn } : {}),
+      ...(nextParentId !== undefined ? { parentId: nextParentId } : {}),
+    };
+
+    await this.deps.categories.upsert(updated);
+    return updated;
+  }
+
   async softDeleteCategory(categoryId: EntityId): Promise<void> {
     const target = await this.deps.categories.getById(categoryId);
     if (target === null || target.deletedAt !== undefined) {

@@ -95,6 +95,27 @@ export const accountTypeSchema = z.enum([
   'OTHER',
 ]);
 
+export const accountSmsFormatProfileSchema = z.object({
+  redactedTemplate: z
+    .string()
+    .max(1000)
+    .refine(
+      (val) => !/\b\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/.test(val),
+      'Unmasked 16-digit card numbers must never be stored in an SMS format template.',
+    ),
+  currencyHint: currencyCodeSchema,
+  amountLabel: z.string().max(40).optional(),
+  balanceLabel: z.string().max(40).optional(),
+  referenceLabel: z.string().max(40).optional(),
+  incomeKeywords: z.array(z.string().min(1).max(32)).max(12),
+  expenseKeywords: z.array(z.string().min(1).max(32)).max(12),
+  hasTimestamp: z.boolean(),
+  hasMaskedIdentifier: z.boolean(),
+  confidence: confidenceLevelSchema,
+  isManuallyMapped: z.boolean(),
+  updatedAt: isoTimestampSchema,
+});
+
 export const accountSchema = z.object({
   id: uuidSchema,
   bankId: uuidSchema,
@@ -108,6 +129,7 @@ export const accountSchema = z.object({
     .refine((val) => Number.isSafeInteger(val))
     .optional(),
   lastSmsObservedAt: isoTimestampSchema.optional(),
+  smsFormatProfile: accountSmsFormatProfileSchema.optional(),
   isDisabled: z.boolean(),
   createdAt: isoTimestampSchema,
   updatedAt: isoTimestampSchema,

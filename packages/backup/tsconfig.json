@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "paths": {
+      "@bank-manager/types": ["../types/src/index.ts"],
+      "@bank-manager/validation": ["../validation/src/index.ts"],
+      "@bank-manager/security": ["../security/src/index.ts"],
+      "@bank-manager/database": ["../database/src/index.ts"],
+      "@bank-manager/core": ["../core/src/index.ts"],
+      "@bank-manager/backup": ["./src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts"]
+}

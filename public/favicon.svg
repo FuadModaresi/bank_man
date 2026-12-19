@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Bank Manager">
+  <defs>
+    <linearGradient id="bm-fav-bg-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c52ee" />
+      <stop offset="55%" stop-color="#1c39bb" />
+      <stop offset="100%" stop-color="#142278" />
+    </linearGradient>
+    <linearGradient id="bm-fav-bg-r" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c3fb0" />
+      <stop offset="55%" stop-color="#5b2c83" />
+      <stop offset="100%" stop-color="#371856" />
+    </linearGradient>
+    <linearGradient id="bm-fav-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4e75ff" />
+      <stop offset="50%" stop-color="#4f3ca8" />
+      <stop offset="100%" stop-color="#8b4cc4" />
+    </linearGradient>
+    <linearGradient id="bm-fav-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0a8" />
+      <stop offset="32%" stop-color="#f3d778" />
+      <stop offset="68%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#966c0f" />
+    </linearGradient>
+    <linearGradient id="bm-fav-gold-side" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d4af37" />
+      <stop offset="100%" stop-color="#7a5409" />
+    </linearGradient>
+  </defs>
+
+  <!-- Soft outer rounded shield backing for high tab contrast -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#131633" />
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="url(#bm-fav-gold)" stroke-width="1.6" stroke-opacity="0.85" />
+
+  <!-- 3D Isometric Vault Cube -->
+  <!-- Top face -->
+  <polygon points="32,10 52,21 32,32 12,21" fill="url(#bm-fav-top)" />
+  <!-- Left face (Persian Blue) -->
+  <polygon points="12,21 32,32 32,54 12,43" fill="url(#bm-fav-bg-l)" />
+  <!-- Right face (Persian Violet) -->
+  <polygon points="52,21 32,32 32,54 52,43" fill="url(#bm-fav-bg-r)" />
+
+  <!-- Crisp metallic gold bevel edge lines -->
+  <path
+    d="M32 10 L52 21 L52 43 L32 54 L12 43 L12 21 Z"
+    fill="none"
+    stroke="url(#bm-fav-gold)"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M12 21 L32 32 L52 21 M32 32 L32 54"
+    fill="none"
+    stroke="#f7e292"
+    stroke-width="1.35"
+    stroke-opacity="0.85"
+    stroke-linejoin="round"
+  />
+
+  <!-- Top golden diamond core (Parseh star) -->
+  <polygon points="32,15 41,21 32,27 23,21" fill="url(#bm-fav-gold)" />
+
+  <!-- Left face gold ledger bars -->
+  <polygon points="17,31 27,36.5 27,40 17,34.5" fill="url(#bm-fav-gold)" />
+  <polygon points="17,37.5 24,41.3 24,44.5 17,40.7" fill="url(#bm-fav-gold)" fill-opacity="0.85" />
+
+  <!-- Right face gold keyhole vault emblem -->
+  <circle cx="42" cy="36" r="4.6" fill="url(#bm-fav-gold)" />
+  <polygon points="40.2,39 43.8,39 45,45.5 39,45.5" fill="url(#bm-fav-gold-side)" />
+  <circle cx="42" cy="36" r="1.8" fill="#371856" />
+</svg>

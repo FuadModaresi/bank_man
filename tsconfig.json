@@ -1,0 +1,35 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "module": "ESNext",
+    "types": ["vite/client", "vite-plugin-pwa/client"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "allowJs": true,
+    "jsx": "react-jsx",
+    "paths": {
+      "@/*": ["./*"],
+      "@bank-manager/types": ["./packages/types/src/index.ts"],
+      "@bank-manager/validation": ["./packages/validation/src/index.ts"],
+      "@bank-manager/core": ["./packages/core/src/index.ts"],
+      "@bank-manager/parser": ["./packages/parser/src/index.ts"],
+      "@bank-manager/database": ["./packages/database/src/index.ts"],
+      "@bank-manager/backup": ["./packages/backup/src/index.ts"],
+      "@bank-manager/security": ["./packages/security/src/index.ts"],
+      "@bank-manager/ui": ["./packages/ui/src/index.ts"],
+      "@bank-manager/config": ["./packages/config/src/index.ts"]
+    },
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  },
+  "exclude": ["dist", "apps", "e2e", "playwright.config.ts"]
+}

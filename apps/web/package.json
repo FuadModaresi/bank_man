@@ -1,0 +1,35 @@
+{
+  "name": "@bank-manager/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3001",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "clean": "rm -rf .next dist"
+  },
+  "dependencies": {
+    "@bank-manager/backup": "workspace:*",
+    "@bank-manager/config": "workspace:*",
+    "@bank-manager/core": "workspace:*",
+    "@bank-manager/database": "workspace:*",
+    "@bank-manager/parser": "workspace:*",
+    "@bank-manager/security": "workspace:*",
+    "@bank-manager/types": "workspace:*",
+    "@bank-manager/ui": "workspace:*",
+    "@bank-manager/validation": "workspace:*",
+    "next": "^15.3.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.8.0"
+  }
+}

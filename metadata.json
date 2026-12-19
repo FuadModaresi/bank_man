@@ -1,0 +1,6 @@
+{
+  "name": "Bank Manager",
+  "description": "Local-first, offline-first, privacy-by-design personal finance application — Phase 1 monorepo architecture foundation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

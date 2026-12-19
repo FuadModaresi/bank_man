@@ -1,0 +1,425 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", Tahoma, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+:root {
+  --bm-bg: #f6f5fa;
+  --bm-surface: #ffffff;
+  --bm-surface-muted: #ece9f4;
+  --bm-border: #dcd6e8;
+  --bm-border-strong: #bfb5d4;
+  --bm-text: #171936;
+  --bm-text-muted: #575575;
+  --bm-text-subtle: #757294;
+  --bm-primary: #1c39bb;
+  --bm-primary-hover: #162d96;
+  --bm-primary-text: #ffffff;
+  --bm-accent: #b88c1b;
+  --bm-accent-soft: #faf3df;
+  --bm-positive: #1b6d58;
+  --bm-positive-text: #135241;
+  --bm-positive-soft: #e4f3ee;
+  --bm-negative: #9e2c44;
+  --bm-negative-soft: #fcebf0;
+  --bm-warning-text: #8a520c;
+  --bm-warning-soft: #fdf4e1;
+  --bm-warning-border: #ecd192;
+}
+
+@keyframes bm-gold-sheen {
+  0% {
+    background-position: 180% 0;
+  }
+  100% {
+    background-position: -80% 0;
+  }
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bm-bg);
+    color: var(--bm-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Semantic theme helpers */
+.bm-canvas {
+  background-color: var(--bm-bg);
+  color: var(--bm-text);
+}
+
+.bm-surface {
+  background-color: var(--bm-surface);
+  border-color: var(--bm-border);
+  color: var(--bm-text);
+}
+
+.bm-surface-muted {
+  background-color: var(--bm-surface-muted);
+}
+
+.bm-border {
+  border-color: var(--bm-border);
+}
+
+.bm-divider > :not(:first-child) {
+  border-color: var(--bm-border);
+}
+
+.bm-text {
+  color: var(--bm-text);
+}
+
+.bm-text-muted {
+  color: var(--bm-text-muted);
+}
+
+.bm-text-subtle {
+  color: var(--bm-text-subtle);
+}
+
+.bm-input {
+  background-color: var(--bm-surface);
+  border-color: var(--bm-border);
+  color: var(--bm-text);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.bm-input::placeholder {
+  color: var(--bm-text-subtle);
+}
+
+.bm-input:focus {
+  border-color: var(--bm-primary);
+  outline: none;
+}
+
+.bm-input:disabled {
+  background-color: var(--bm-surface-muted);
+  color: var(--bm-text-muted);
+  opacity: 0.8;
+}
+
+.bm-btn-secondary {
+  background-color: var(--bm-surface);
+  border-color: var(--bm-border);
+  color: var(--bm-text);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.bm-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bm-surface-muted);
+  border-color: var(--bm-border-strong);
+}
+
+.bm-seg-track {
+  background-color: var(--bm-surface-muted);
+}
+
+.bm-seg-active {
+  background-color: var(--bm-surface);
+  color: var(--bm-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.bm-seg-idle {
+  color: var(--bm-text-muted);
+}
+
+.bm-seg-idle:hover {
+  color: var(--bm-text);
+}
+
+.bm-primary-btn {
+  background-color: var(--bm-primary);
+  color: var(--bm-primary-text);
+  transition: background-color 150ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.bm-primary-btn:hover:not(:disabled) {
+  background-color: var(--bm-primary-hover);
+}
+
+.bm-nav-active {
+  background-color: var(--bm-primary);
+  color: var(--bm-primary-text);
+}
+
+.bm-nav-idle {
+  color: var(--bm-text-muted);
+}
+
+.bm-nav-idle:hover {
+  background-color: var(--bm-surface-muted);
+  color: var(--bm-text);
+}
+
+.bm-hover-row:hover {
+  background-color: var(--bm-surface-muted);
+}
+
+.bm-accent-text {
+  color: var(--bm-accent);
+}
+
+.bm-accent-bg-soft {
+  background-color: var(--bm-accent-soft);
+}
+
+.bm-accent-dot {
+  background-color: var(--bm-accent);
+}
+
+.bm-positive-text {
+  color: var(--bm-positive-text);
+}
+
+.bm-positive-bg {
+  background-color: var(--bm-positive);
+}
+
+.bm-positive-soft {
+  background-color: var(--bm-positive-soft);
+  border-color: var(--bm-positive);
+  color: var(--bm-positive-text);
+}
+
+.bm-negative-text {
+  color: var(--bm-negative);
+}
+
+.bm-negative-soft {
+  background-color: var(--bm-negative-soft);
+  border-color: var(--bm-negative);
+  color: var(--bm-negative);
+}
+
+.bm-warning-text {
+  color: var(--bm-warning-text);
+}
+
+.bm-warning-banner {
+  background-color: var(--bm-warning-soft);
+  border-color: var(--bm-warning-border);
+  color: var(--bm-warning-text);
+}
+
+.bm-outflow-bar {
+  background-color: var(--bm-primary);
+}
+
+/* Parseh (پارسه) — Light Shiny Effect */
+:root[data-theme="parseh"][data-mode="light"] .bm-canvas {
+  background-image:
+    radial-gradient(ellipse 65% 40% at 100% 0%, rgba(28, 57, 187, 0.08), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 0% 0%, rgba(91, 44, 131, 0.09), transparent 60%),
+    radial-gradient(ellipse 45% 28% at 50% 0%, rgba(212, 175, 55, 0.08), transparent 70%);
+  background-attachment: fixed;
+}
+
+:root[data-theme="parseh"][data-mode="light"] .bm-surface {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 1px 3px rgba(28, 57, 187, 0.05),
+    0 1px 2px rgba(91, 44, 131, 0.04);
+}
+
+/* Parseh (پارسه) — Dark Persepolis Night Shiny Effect */
+:root[data-theme="parseh"][data-mode="dark"] .bm-canvas {
+  background-image:
+    radial-gradient(ellipse 65% 45% at 100% 0%, rgba(79, 112, 255, 0.16), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 0% 0%, rgba(128, 66, 196, 0.18), transparent 60%),
+    radial-gradient(ellipse 45% 30% at 50% 0%, rgba(232, 193, 82, 0.1), transparent 70%);
+  background-attachment: fixed;
+}
+
+:root[data-theme="parseh"][data-mode="dark"] .bm-surface {
+  box-shadow:
+    inset 0 1px 0 rgba(232, 193, 82, 0.16),
+    0 4px 16px rgba(4, 6, 18, 0.42);
+}
+
+/* Shared Parseh metallic gradient buttons, nav, dot, and bar */
+:root[data-theme="parseh"] .bm-primary-btn,
+:root[data-theme="parseh"] .bm-nav-active {
+  background-image:
+    linear-gradient(
+      115deg,
+      rgba(244, 214, 117, 0) 24%,
+      rgba(244, 214, 117, 0.28) 50%,
+      rgba(244, 214, 117, 0) 76%
+    ),
+    linear-gradient(135deg, #1c39bb 0%, #4b2d8a 62%, #5b2c83 100%);
+  background-size: 260% 100%, 100% 100%;
+  background-position: 180% 0, 0 0;
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(244, 214, 117, 0.52),
+    0 2px 8px rgba(45, 42, 130, 0.28);
+}
+
+:root[data-theme="parseh"] .bm-primary-btn:hover:not(:disabled) {
+  filter: brightness(1.07);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 214, 117, 0.72),
+    0 4px 12px rgba(45, 42, 130, 0.34);
+  animation: bm-gold-sheen 1.1s ease-out forwards;
+}
+
+:root[data-theme="parseh"] .bm-accent-dot {
+  background-image: linear-gradient(135deg, #f3d778 0%, #d4af37 45%, #9d7414 100%);
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.55);
+}
+
+:root[data-theme="parseh"] .bm-outflow-bar {
+  background-image: linear-gradient(90deg, #1c39bb 0%, #5b2c83 78%, #d4af37 100%);
+}
+
+:root[data-theme="parseh"][data-mode="dark"] .bm-outflow-bar {
+  background-image: linear-gradient(90deg, #4f70ff 0%, #8b52c9 76%, #f0ca5c 100%);
+}
+
+:root[data-theme="parseh"] header.bm-surface {
+  border-bottom-color: rgba(212, 175, 55, 0.42);
+  box-shadow: 0 1px 6px rgba(91, 44, 131, 0.08);
+}
+
+/* 3D Animated Vault Logo */
+@keyframes bm-logo-float {
+  0%,
+  100% {
+    transform: translateY(0) rotateX(6deg) rotateY(-8deg);
+  }
+  50% {
+    transform: translateY(-2.5px) rotateX(-5deg) rotateY(9deg);
+  }
+}
+
+@keyframes bm-logo-shadow-pulse {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleX(0.84);
+    opacity: 0.55;
+  }
+}
+
+@keyframes bm-logo-sheen-sweep {
+  0%,
+  52% {
+    transform: translateX(-55px) skewX(-24deg);
+  }
+  84%,
+  100% {
+    transform: translateX(135px) skewX(-24deg);
+  }
+}
+
+@keyframes bm-logo-orbit-spin {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -64;
+  }
+}
+
+@keyframes bm-logo-sparkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.28);
+  }
+}
+
+.bm-logo-stage {
+  perspective: 220px;
+}
+
+.bm-logo-3d {
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 2px 5px rgba(28, 57, 187, 0.2));
+  transition: transform 260ms ease, filter 260ms ease;
+}
+
+.bm-logo-stage:hover .bm-logo-3d {
+  transform: scale(1.07) rotateX(-4deg) rotateY(8deg);
+  filter: drop-shadow(0 4px 10px rgba(91, 44, 131, 0.32));
+}
+
+.bm-logo-cube {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bm-logo-float 5.2s ease-in-out infinite;
+}
+
+.bm-logo-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bm-logo-shadow-pulse 5.2s ease-in-out infinite;
+}
+
+.bm-logo-sheen {
+  animation: bm-logo-sheen-sweep 4.6s ease-in-out infinite;
+}
+
+.bm-logo-orbit {
+  animation: bm-logo-orbit-spin 10s linear infinite;
+}
+
+.bm-logo-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bm-logo-sparkle 2.8s ease-in-out infinite;
+}
+
+.bm-logo-spark-alt {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bm-logo-sparkle 2.8s ease-in-out 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="parseh"] .bm-primary-btn:hover:not(:disabled) {
+    animation: none;
+  }
+
+  .bm-logo-cube,
+  .bm-logo-shadow,
+  .bm-logo-sheen,
+  .bm-logo-orbit,
+  .bm-logo-spark,
+  .bm-logo-spark-alt {
+    animation: none;
+  }
+}

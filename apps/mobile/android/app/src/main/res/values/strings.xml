@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bank Manager</string>
+    <string name="sms_disclosure_title">مجوز دریافت پیامک‌های بانکی</string>
+    <string name="sms_disclosure_body">برنامه تنها پیامک‌های بانکی را به صورت محلی روی همین گوشی پردازش می‌کند. متن پیامک، مبلغ، شماره کارت و اطلاعات مالی شما هرگز به هیچ سروری ارسال نمی‌شود.</string>
+</resources>

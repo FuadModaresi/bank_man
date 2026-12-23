@@ -49,4 +49,52 @@ test.describe('Bank Manager offline-first E2E', () => {
     await page.getByRole('button', { name: 'تراکنش‌ها' }).click();
     await expect(page.getByText('ثبت آفلاین تست')).toBeVisible();
   });
+
+  test('reloads the app shell from the service worker cache while offline', async ({
+    page,
+    context,
+  }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'داشبورد مالی' })).toBeVisible();
+
+    // Wait for the service worker to activate, claim the page, and finish its cache fill.
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+      if (navigator.serviceWorker.controller === null) {
+        await new Promise<void>((resolve) => {
+          const timer = window.setTimeout(resolve, 15_000);
+          navigator.serviceWorker.addEventListener(
+            'controllerchange',
+            () => {
+              window.clearTimeout(timer);
+              resolve();
+            },
+            { once: true },
+          );
+        });
+      }
+    });
+
+    // One controlled online load warms the runtime cache for any late assets.
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'داشبورد مالی' })).toBeVisible();
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+    });
+
+    // Offline reload must be served by the service worker, not the network.
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'داشبورد مالی' })).toBeVisible();
+    await expect(page.getByText('هنوز تراکنشی ثبت نشده است')).toBeVisible();
+    await expect(page.getByText('حالت آفلاین — داده‌های محلی در دسترس است')).toBeVisible();
+
+    // Settings exposes real service-worker and storage persistence status.
+    await page.getByRole('button', { name: 'تنظیمات', exact: true }).first().click();
+    await expect(
+      page.getByRole('heading', { name: 'پشتیبانی آفلاین و سرویس‌ورکر (PWA)' }),
+    ).toBeVisible();
+
+    await context.setOffline(false);
+  });
 });

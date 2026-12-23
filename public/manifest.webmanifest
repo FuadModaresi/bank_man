@@ -8,8 +8,12 @@
   "theme_color": "#1c39bb",
   "background_color": "#0f1432",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
   "start_url": "/",
   "scope": "/",
   "categories": ["finance", "productivity"],
@@ -31,6 +35,47 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "ثبت تراکنش جدید",
+      "short_name": "تراکنش جدید",
+      "description": "باز کردن مستقیم فرم ثبت تراکنش دستی",
+      "url": "/?action=new-transaction",
+      "icons": [
+        {
+          "src": "/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "مدیریت پیامک بانکی",
+      "short_name": "پیامک‌ها",
+      "description": "مشاهده وضعیت دریافت و پردازش پیامک بانکی",
+      "url": "/?tab=sms",
+      "icons": [
+        {
+          "src": "/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "پشتیبان‌گیری و بازیابی",
+      "short_name": "پشتیبان",
+      "description": "خروجی رمزنگاری‌شده .bmbackup",
+      "url": "/?tab=backup",
+      "icons": [
+        {
+          "src": "/pwa-192x192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

@@ -4,6 +4,7 @@ import path from 'node:path';
 import express from 'express';
 import { createServer as createViteServer } from 'vite';
 import { createApiRouter } from './server/api-router.ts';
+import { buildDevServiceWorkerScript } from './server/dev-service-worker.ts';
 
 const PORT = Number(process.env['PORT'] ?? '3000');
 const HOST = '0.0.0.0';
@@ -55,30 +56,13 @@ async function startServer(): Promise<void> {
       }
     });
   } else {
-    // Serve a lightweight classic Service Worker directly in dev mode so PWA
-    // installability works even when HMR WebSockets are disabled by a proxy.
+    // Serve the development service worker with app-shell precaching and
+    // offline navigation fallback so PWA installability works during dev.
     app.get('/sw.js', (_req, res) => {
       res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
       res.setHeader('Service-Worker-Allowed', '/');
       res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
-      res.send(`
-const DEV_CACHE = 'bm-dev-shell-v1';
-self.addEventListener('install', (event) => {
-  event.waitUntil(self.skipWaiting());
-});
-self.addEventListener('activate', (event) => {
-  event.waitUntil(self.clients.claim());
-});
-self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
-  if (url.pathname.startsWith('/api/') || event.request.method !== 'GET') {
-    return;
-  }
-  event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
-  );
-});
-`.trimStart());
+      res.send(buildDevServiceWorkerScript());
     });
     const vite = await createViteServer({
       server: { middlewareMode: true },

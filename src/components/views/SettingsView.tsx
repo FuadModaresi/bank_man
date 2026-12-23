@@ -2,6 +2,7 @@ import { Lock, Moon, Palette, ShieldCheck, Sun } from 'lucide-react';
 import { getShirazTheme } from '../../config/shirazThemes';
 import { useBankManager } from '../../context/BankManagerContext';
 import { PWAInstallButton } from '../ui/PWAInstallButton';
+import { PWAOfflinePanel } from '../ui/PWAOfflinePanel';
 import { ThemePicker } from '../ui/ThemePicker';
 
 export function SettingsView({
@@ -94,6 +95,8 @@ export function SettingsView({
 
         <PWAInstallButton variant="settings" />
       </section>
+
+      <PWAOfflinePanel />
 
       {/* Shiraz Gardens Theme Palette Section */}
       <section className="rounded-xl border bm-surface p-6">

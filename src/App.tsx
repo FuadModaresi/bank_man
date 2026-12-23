@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Building2,
   FolderKanban,
@@ -94,6 +94,32 @@ function BankManagerShell() {
     setMobileMenuOpen(false);
     setThemeMenuOpen(false);
   };
+
+  // Support PWA manifest shortcuts (/?action=new-transaction, /?tab=sms, /?tab=backup)
+  // and remove the one-shot query parameters afterwards.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const action = params.get('action');
+    const tab = params.get('tab');
+    if (action !== 'new-transaction' && tab !== 'sms' && tab !== 'backup') return;
+
+    if (action === 'new-transaction') {
+      setActiveTab('transactions');
+      setNewTxModalOpen(true);
+    } else if (tab === 'sms' || tab === 'backup') {
+      setActiveTab(tab);
+    }
+
+    params.delete('action');
+    params.delete('tab');
+    const query = params.toString();
+    window.history.replaceState(
+      null,
+      '',
+      `${window.location.pathname}${query.length > 0 ? `?${query}` : ''}${window.location.hash}`,
+    );
+  }, []);
 
   const activeLabel = NAV_ITEMS.find((i) => i.key === activeTab)?.label ?? 'داشبورد';
   const isMoreActive = MORE_TABS.includes(activeTab);

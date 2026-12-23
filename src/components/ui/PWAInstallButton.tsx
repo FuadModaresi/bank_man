@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { CheckCircle2, Download, Share, Smartphone, X } from 'lucide-react';
+import { CheckCircle2, Download, Share, X } from 'lucide-react';
+import { useBankManager } from '../../context/BankManagerContext';
 import { usePWAInstall } from '../../hooks/usePWAInstall';
 
 interface PWAInstallButtonProps {
@@ -8,6 +9,7 @@ interface PWAInstallButtonProps {
 
 export function PWAInstallButton({ variant = 'sidebar' }: PWAInstallButtonProps) {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
+  const { notify } = useBankManager();
   const [showGuide, setShowGuide] = useState(false);
 
   if (variant === 'sidebar') {
@@ -36,54 +38,45 @@ export function PWAInstallButton({ variant = 'sidebar' }: PWAInstallButtonProps)
     );
   }
 
-  // Settings variant: always displays clear install status and instructions
+  const handleDirectInstall = async () => {
+    if (isInstalled) return;
+    if (isInstallable) {
+      const accepted = await install();
+      if (accepted) {
+        notify('نصب اپلیکیشن Bank Manager آغاز شد.');
+      }
+      return;
+    }
+    if (isIOS) {
+      setShowGuide(true);
+      return;
+    }
+    notify('مرورگر پنجره نصب مستقیم را فعال نکرده است؛ از منوی مرورگر گزینه Install app را بزنید.');
+  };
+
+  // Settings variant: direct transparent foggy glassy install button (mobile-first, no guideline div)
   return (
     <>
-      <div className="flex flex-col gap-3 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <Smartphone className="h-4 w-4 shrink-0 bm-accent-text" />
-            <p className="text-sm font-medium text-[var(--bm-text)]">
-              نصب روی موبایل و دسکتاپ (PWA)
-            </p>
+      <div className="px-6 py-4">
+        {isInstalled ? (
+          <div className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border bm-positive-soft px-4 py-3 text-sm font-medium sm:w-auto sm:inline-flex">
+            <CheckCircle2 className="h-4 w-4 shrink-0" />
+            <span>اپلیکیشن نصب شده است</span>
           </div>
-          <p className="mt-1 text-xs leading-5 text-[var(--bm-text-muted)]">
-            {isInstalled
-              ? 'اپلیکیشن به صورت مستقل (Standalone) روی این دستگاه نصب و فعال است.'
-              : isInstallable
-                ? 'مرورگر شما آماده نصب Bank Manager به عنوان اپلیکیشن آفلاین است.'
-                : isIOS
-                  ? 'در Safari از دکمه Share و گزینه Add to Home Screen استفاده کنید.'
-                  : 'برای نصب در Chrome یا Edge موبایل، از منوی مرورگر گزینه Install app / Add to Home screen را بزنید.'}
-          </p>
-        </div>
-
-        <div className="shrink-0">
-          {isInstalled ? (
-            <span className="inline-flex items-center gap-1.5 rounded-lg border bm-positive-soft px-3 py-1.5 text-xs font-medium">
-              <CheckCircle2 className="h-3.5 w-3.5" />
-              نصب شده
-            </span>
-          ) : isInstallable ? (
-            <button
-              type="button"
-              onClick={() => void install()}
-              className="inline-flex items-center gap-1.5 rounded-lg bm-primary-btn px-3.5 py-2 text-xs font-medium whitespace-nowrap"
-            >
-              <Download className="h-3.5 w-3.5" />
-              نصب اپلیکیشن
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setShowGuide(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border bm-border px-3.5 py-2 text-xs font-medium text-[var(--bm-text)] hover:bg-[var(--bm-surface-muted)] whitespace-nowrap"
-            >
-              {isIOS ? <Share className="h-3.5 w-3.5" /> : <Download className="h-3.5 w-3.5" />}
-              راهنمای نصب
-            </button>
-          )}
-        </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => void handleDirectInstall()}
+            className="bm-glass-install-btn flex min-h-12 w-full items-center justify-center gap-2.5 rounded-xl px-5 py-3 text-sm font-semibold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--bm-primary)] sm:w-auto sm:min-w-[14rem]"
+          >
+            {isIOS && !isInstallable ? (
+              <Share className="h-4 w-4 shrink-0 bm-accent-text" />
+            ) : (
+              <Download className="h-4 w-4 shrink-0 bm-accent-text" />
+            )}
+            <span>{isIOS && !isInstallable ? 'نصب روی آیفون' : 'نصب مستقیم اپلیکیشن'}</span>
+          </button>
+        )}
       </div>
 
       {showGuide && <IOSInstallModal isIOS={isIOS} onClose={() => setShowGuide(false)} />}

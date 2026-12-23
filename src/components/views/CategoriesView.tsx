@@ -17,6 +17,7 @@ import { DEFAULT_SYSTEM_CATEGORY_TEMPLATES } from '@bank-manager/core';
 import { useBankManager } from '../../context/BankManagerContext';
 import { formatDisplayMoneyFromIrr, TRANSACTION_TYPE_LABEL_FA } from '../../utils/format';
 import { ConfirmDialog } from '../ui/ConfirmDialog';
+import { HelpTip } from '../ui/HelpTip';
 import { Modal } from '../ui/Modal';
 
 type KindFilter = 'ALL' | CategoryKind;
@@ -501,7 +502,10 @@ export function CategoriesView() {
       {/* Page Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight bm-text">دسته‌بندی‌ها</h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-xl font-semibold tracking-tight bm-text">دسته‌بندی‌ها</h1>
+            <HelpTip sectionKey="categories" variant="section" />
+          </div>
           <p className="mt-1 text-sm bm-text-muted">
             ساختار گروه‌بندی تراکنش‌ها، زیرشاخه‌ها و سهم هر دسته از گردش مالی شما. دسته‌های سیستمی قابل ویرایش و محافظت‌شده در برابر حذف هستند.
           </p>
@@ -829,7 +833,10 @@ export function CategoriesView() {
           )}
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium bm-text">نام فارسی دسته‌بندی</label>
+            <div className="mb-1.5 flex items-center gap-1.5">
+              <label className="text-xs font-medium bm-text">نام فارسی دسته‌بندی</label>
+              <HelpTip fieldKey="cat.nameFa" />
+            </div>
             <input
               type="text"
               required
@@ -842,9 +849,12 @@ export function CategoriesView() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium bm-text">
-              نام انگلیسی <span className="font-normal bm-text-subtle">(اختیاری)</span>
-            </label>
+            <div className="mb-1.5 flex items-center gap-1.5">
+              <label className="text-xs font-medium bm-text">
+                نام انگلیسی <span className="font-normal bm-text-subtle">(اختیاری)</span>
+              </label>
+              <HelpTip fieldKey="cat.nameEn" />
+            </div>
             <input
               type="text"
               maxLength={80}
@@ -858,7 +868,10 @@ export function CategoriesView() {
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-medium bm-text">نوع جریان مالی</label>
+              <div className="mb-1.5 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text">نوع جریان مالی</label>
+                <HelpTip fieldKey="cat.kind" />
+              </div>
               <select
                 value={formKind}
                 disabled={editingCategory !== null}
@@ -882,9 +895,12 @@ export function CategoriesView() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-medium bm-text">
-                دسته والد <span className="font-normal bm-text-subtle">(اختیاری)</span>
-              </label>
+              <div className="mb-1.5 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text">
+                  دسته والد <span className="font-normal bm-text-subtle">(اختیاری)</span>
+                </label>
+                <HelpTip fieldKey="cat.parentId" />
+              </div>
               <select
                 value={formParentId}
                 onChange={(e) => setFormParentId(e.target.value)}

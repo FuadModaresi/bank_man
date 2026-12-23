@@ -3,6 +3,7 @@ import {
   Building2,
   FolderKanban,
   HardDriveDownload,
+  HelpCircle,
   KeyRound,
   LayoutDashboard,
   ListOrdered,
@@ -18,8 +19,10 @@ import {
 } from 'lucide-react';
 import { getShirazTheme, getThemeTokens } from './config/shirazThemes';
 import { BankManagerProvider, useBankManager } from './context/BankManagerContext';
+import { HelpGuideProvider, useHelpGuide } from './context/HelpGuideContext';
 import { AppLogo } from './components/ui/AppLogo';
 import { ExternalServicesNav } from './components/ui/ExternalServicesNav';
+import { GuideDrawer } from './components/ui/GuideDrawer';
 import { OfflineIndicator } from './components/ui/OfflineIndicator';
 import { PWAInstallButton } from './components/ui/PWAInstallButton';
 import { ThemePicker } from './components/ui/ThemePicker';
@@ -145,6 +148,7 @@ function BankManagerShell() {
   }
 
   return (
+    <HelpGuideProvider activeTab={activeTab}>
     <div className="flex min-h-screen bm-canvas" dir="rtl">
       {/* Desktop Right Sidebar */}
       <aside className="hidden w-64 shrink-0 border-l bm-surface lg:flex lg:flex-col">
@@ -277,6 +281,9 @@ function BankManagerShell() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            {/* Contextual User Guide Drawer Trigger */}
+            <GuideLauncherButton />
+
             {/* One-tap Light / Dark Mode Toggle */}
             <button
               type="button"
@@ -465,7 +472,9 @@ function BankManagerShell() {
         </div>
       )}
       <OfflineIndicator />
+      <GuideDrawer onNavigate={(t) => navigate(t)} />
     </div>
+    </HelpGuideProvider>
   );
 }
 
@@ -504,6 +513,21 @@ function MobileTabButton({
         )}
       </span>
       <span className="truncate">{label}</span>
+    </button>
+  );
+}
+
+function GuideLauncherButton() {
+  const { openGuide } = useHelpGuide();
+  return (
+    <button
+      type="button"
+      onClick={() => openGuide()}
+      aria-label="باز کردن راهنمای برنامه"
+      title="راهنمای برنامه"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border bm-btn-secondary shrink-0"
+    >
+      <HelpCircle className="h-4 w-4 bm-accent-text" />
     </button>
   );
 }

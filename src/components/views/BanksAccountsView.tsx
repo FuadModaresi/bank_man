@@ -17,6 +17,7 @@ import {
   formatDisplayMoneyFromIrr,
   TRANSACTION_TYPE_LABEL_FA,
 } from '../../utils/format';
+import { HelpTip } from '../ui/HelpTip';
 import { Modal } from '../ui/Modal';
 
 const CONFIDENCE_LABEL_FA = {
@@ -298,7 +299,10 @@ export function BanksAccountsView() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight bm-text">بانک‌ها و حساب‌ها</h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-xl font-semibold tracking-tight bm-text">بانک‌ها و حساب‌ها</h1>
+            <HelpTip sectionKey="banks" variant="section" />
+          </div>
           <p className="mt-1 text-sm bm-text-muted">
             هر بانک می‌تواند چند حساب و چند شناسه ماسک‌شده داشته باشد. ذخیره شماره کارت ۱۶ رقمی کامل مسدود است.
           </p>
@@ -443,7 +447,10 @@ export function BanksAccountsView() {
       >
         <form onSubmit={(e) => void handleCreateBank(e)} className="space-y-4">
           <div>
-            <label className="mb-1 block text-xs font-medium bm-text-muted">نام بانک (فارسی)</label>
+            <div className="mb-1 flex items-center gap-1.5">
+              <label className="text-xs font-medium bm-text-muted">نام بانک (فارسی)</label>
+              <HelpTip fieldKey="bank.nameFa" />
+            </div>
             <input
               type="text"
               required
@@ -454,7 +461,10 @@ export function BanksAccountsView() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium bm-text-muted">کد اختصاری (اختیاری)</label>
+            <div className="mb-1 flex items-center gap-1.5">
+              <label className="text-xs font-medium bm-text-muted">کد اختصاری (اختیاری)</label>
+              <HelpTip fieldKey="bank.code" />
+            </div>
             <input
               type="text"
               value={bankCode}
@@ -465,9 +475,12 @@ export function BanksAccountsView() {
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium bm-text-muted">
-              سرشماره‌های پیامک بانکی (با کاما جدا کنید)
-            </label>
+            <div className="mb-1 flex items-center gap-1.5">
+              <label className="text-xs font-medium bm-text-muted">
+                سرشماره‌های پیامک بانکی (با کاما جدا کنید)
+              </label>
+              <HelpTip fieldKey="bank.senders" />
+            </div>
             <input
               type="text"
               value={bankSenders}
@@ -522,6 +535,7 @@ export function BanksAccountsView() {
                   <MessageSquareText className="h-4 w-4 bm-accent-text shrink-0" />
                   <span>نمونه آخرین پیامک تراکنش</span>
                   <span className="text-xs font-normal bm-text-subtle">(اختیاری · توصیه‌شده)</span>
+                  <HelpTip fieldKey="acc.sampleSms" />
                 </div>
                 <p className="mt-0.5 text-xs leading-5 bm-text-muted">
                   برای شناسایی قالب پیامک‌های این بانک و پر شدن خودکار واحد پول و شناسه حساب، آخرین پیامک تراکنش را بچسبانید. هیچ تراکنشی ثبت نمی‌شود.
@@ -554,13 +568,16 @@ export function BanksAccountsView() {
                 متن اصلی پس از استخراج الگو بلافاصله حذف می‌شود.
               </span>
               <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowManualMapping((prev) => !prev)}
-                  className="text-xs font-medium bm-text-muted hover:text-[var(--bm-text)] hover:underline whitespace-nowrap"
-                >
-                  {showManualMapping ? 'بستن نگاشت دستی' : 'نگاشت دستی فیلدها'}
-                </button>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setShowManualMapping((prev) => !prev)}
+                    className="text-xs font-medium bm-text-muted hover:text-[var(--bm-text)] hover:underline whitespace-nowrap"
+                  >
+                    {showManualMapping ? 'بستن نگاشت دستی' : 'نگاشت دستی فیلدها'}
+                  </button>
+                  <HelpTip fieldKey="acc.manualMapping" />
+                </div>
                 <button
                   type="button"
                   disabled={sampleSmsText.trim().length === 0}
@@ -718,7 +735,10 @@ export function BanksAccountsView() {
 
           {/* Core Account Fields */}
           <div>
-            <label className="mb-1 block text-xs font-medium bm-text-muted">عنوان حساب</label>
+            <div className="mb-1 flex items-center gap-1.5">
+              <label className="text-xs font-medium bm-text-muted">عنوان حساب</label>
+              <HelpTip fieldKey="acc.title" />
+            </div>
             <input
               type="text"
               required
@@ -730,7 +750,10 @@ export function BanksAccountsView() {
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-medium bm-text-muted">نوع حساب</label>
+              <div className="mb-1 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text-muted">نوع حساب</label>
+                <HelpTip fieldKey="acc.type" />
+              </div>
               <select
                 value={accType}
                 onChange={(e) => setAccType(e.target.value as AccountType)}
@@ -745,7 +768,10 @@ export function BanksAccountsView() {
               </select>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium bm-text-muted">واحد پول پیش‌فرض</label>
+              <div className="mb-1 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text-muted">واحد پول پیش‌فرض</label>
+                <HelpTip fieldKey="acc.currency" />
+              </div>
               <select
                 value={accCurrency}
                 disabled={editingAccount !== null}
@@ -758,9 +784,12 @@ export function BanksAccountsView() {
             </div>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium bm-text-muted">
-              شناسه یا کارت ماسک‌شده (اختیاری)
-            </label>
+            <div className="mb-1 flex items-center gap-1.5">
+              <label className="text-xs font-medium bm-text-muted">
+                شناسه یا کارت ماسک‌شده (اختیاری)
+              </label>
+              <HelpTip fieldKey="acc.maskedCard" />
+            </div>
             <input
               type="text"
               value={accMaskedCard}

@@ -1,6 +1,7 @@
 import { CloudOff, HardDriveDownload, RefreshCw } from 'lucide-react';
 import { useBankManager } from '../../context/BankManagerContext';
 import { usePwaOffline } from '../../hooks/usePwaOffline';
+import { HelpTip } from './HelpTip';
 
 function formatBytesFa(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return '۰';
@@ -86,7 +87,10 @@ export function PWAOfflinePanel() {
       <div className="flex items-start gap-2.5">
         <CloudOff className="mt-0.5 h-4 w-4 shrink-0 bm-accent-text" />
         <div>
-          <h2 className="text-sm font-semibold bm-text">پشتیبانی آفلاین و سرویس‌ورکر (PWA)</h2>
+          <div className="flex items-center gap-2">
+            <h2 className="text-sm font-semibold bm-text">پشتیبانی آفلاین و سرویس‌ورکر (PWA)</h2>
+            <HelpTip fieldKey="settings.pwa" />
+          </div>
           <p className="mt-1 text-xs leading-6 bm-text-muted">
             سرویس‌ورکر فقط پوسته برنامه، فونت‌ها و فایل‌های استاتیک را در حافظه کش دستگاه نگه می‌دارد تا اپلیکیشن روی موبایل بدون اینترنت هم باز شود. داده‌های مالی در IndexedDB رمزنگاری‌شده محلی می‌مانند و مسیرهای{' '}
             <span className="font-mono" dir="ltr">/api/</span> هرگز کش نمی‌شوند.

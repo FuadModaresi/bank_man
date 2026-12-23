@@ -31,6 +31,7 @@ import {
   TRANSACTION_TYPE_LABEL_FA,
 } from '../../utils/format';
 import { ConfirmDialog } from '../ui/ConfirmDialog';
+import { HelpTip } from '../ui/HelpTip';
 import { Modal } from '../ui/Modal';
 
 type FilterTab = 'ALL' | 'REMINDERS' | 'ACTIVE' | 'PAUSED';
@@ -348,7 +349,10 @@ export function RecurringTransactionsView({ onNavigateBanks }: RecurringTransact
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight bm-text">تراکنش‌های دوره‌ای و یادآورها</h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-xl font-semibold tracking-tight bm-text">تراکنش‌های دوره‌ای و یادآورها</h1>
+            <HelpTip sectionKey="recurring" variant="section" />
+          </div>
           <p className="mt-1 text-sm bm-text-muted">
             قبض‌ها، اقساط، حقوق و اشتراک‌ها را به‌صورت هفتگی، ماهانه یا سالانه زمان‌بندی کنید. همه چیز کاملاً محلی روی دستگاه ذخیره می‌شود.
           </p>
@@ -705,7 +709,10 @@ export function RecurringTransactionsView({ onNavigateBanks }: RecurringTransact
           )}
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium bm-text">عنوان</label>
+            <div className="mb-1.5 flex items-center gap-1.5">
+              <label className="text-xs font-medium bm-text">عنوان</label>
+              <HelpTip fieldKey="rec.title" />
+            </div>
             <input
               type="text"
               required
@@ -719,7 +726,10 @@ export function RecurringTransactionsView({ onNavigateBanks }: RecurringTransact
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-medium bm-text">نوع تراکنش</label>
+              <div className="mb-1.5 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text">نوع تراکنش</label>
+                <HelpTip fieldKey="rec.type" />
+              </div>
               <select
                 value={formType}
                 onChange={(e) => {
@@ -735,7 +745,10 @@ export function RecurringTransactionsView({ onNavigateBanks }: RecurringTransact
               </select>
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium bm-text">دوره تکرار</label>
+              <div className="mb-1.5 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text">دوره تکرار</label>
+                <HelpTip fieldKey="rec.frequency" />
+              </div>
               <select
                 value={formFrequency}
                 onChange={(e) => setFormFrequency(e.target.value as RecurrenceFrequency)}
@@ -750,7 +763,10 @@ export function RecurringTransactionsView({ onNavigateBanks }: RecurringTransact
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-xs font-medium bm-text">مبلغ</label>
+              <div className="mb-1.5 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text">مبلغ</label>
+                <HelpTip fieldKey="rec.amount" />
+              </div>
               <input
                 type="text"
                 inputMode="numeric"
@@ -762,7 +778,10 @@ export function RecurringTransactionsView({ onNavigateBanks }: RecurringTransact
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium bm-text">واحد</label>
+              <div className="mb-1.5 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text">واحد</label>
+                <HelpTip fieldKey="rec.currency" />
+              </div>
               <select
                 value={formCurrency}
                 onChange={(e) => setFormCurrency(e.target.value as CurrencyCode)}
@@ -776,7 +795,10 @@ export function RecurringTransactionsView({ onNavigateBanks }: RecurringTransact
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-medium bm-text">حساب بانکی</label>
+              <div className="mb-1.5 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text">حساب بانکی</label>
+                <HelpTip fieldKey="rec.account" />
+              </div>
               <select
                 value={formAccountId}
                 onChange={(e) => setFormAccountId(e.target.value)}
@@ -791,7 +813,10 @@ export function RecurringTransactionsView({ onNavigateBanks }: RecurringTransact
               </select>
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium bm-text">دسته‌بندی (اختیاری)</label>
+              <div className="mb-1.5 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text">دسته‌بندی (اختیاری)</label>
+                <HelpTip fieldKey="rec.category" />
+              </div>
               <select
                 value={formCategoryId}
                 onChange={(e) => setFormCategoryId(e.target.value)}
@@ -809,7 +834,10 @@ export function RecurringTransactionsView({ onNavigateBanks }: RecurringTransact
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-medium bm-text">تاریخ شروع</label>
+              <div className="mb-1.5 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text">تاریخ شروع</label>
+                <HelpTip fieldKey="rec.startDate" />
+              </div>
               <input
                 type="date"
                 required
@@ -819,7 +847,10 @@ export function RecurringTransactionsView({ onNavigateBanks }: RecurringTransact
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-medium bm-text">تاریخ پایان (اختیاری)</label>
+              <div className="mb-1.5 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text">تاریخ پایان (اختیاری)</label>
+                <HelpTip fieldKey="rec.endDate" />
+              </div>
               <input
                 type="date"
                 value={formEndDate}
@@ -831,7 +862,10 @@ export function RecurringTransactionsView({ onNavigateBanks }: RecurringTransact
 
           {editingRule !== null && (
             <div>
-              <label className="mb-1.5 block text-xs font-medium bm-text">تاریخ سررسید بعدی</label>
+              <div className="mb-1.5 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text">تاریخ سررسید بعدی</label>
+                <HelpTip fieldKey="rec.nextDueDate" />
+              </div>
               <input
                 type="date"
                 required
@@ -843,7 +877,10 @@ export function RecurringTransactionsView({ onNavigateBanks }: RecurringTransact
           )}
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium bm-text">زمان یادآوری</label>
+            <div className="mb-1.5 flex items-center gap-1.5">
+              <label className="text-xs font-medium bm-text">زمان یادآوری</label>
+              <HelpTip fieldKey="rec.reminderDays" />
+            </div>
             <select
               value={formReminderDays}
               onChange={(e) => setFormReminderDays(Number(e.target.value))}
@@ -859,21 +896,27 @@ export function RecurringTransactionsView({ onNavigateBanks }: RecurringTransact
             </select>
           </div>
 
-          <label className="flex items-start gap-2.5 rounded-lg border bm-border p-3 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={formAutoRecord}
-              onChange={(e) => setFormAutoRecord(e.target.checked)}
-              className="mt-0.5 h-4 w-4 accent-[var(--bm-primary)]"
-            />
-            <span className="text-xs leading-5 bm-text-muted">
-              <strong className="block font-medium bm-text">ثبت خودکار در دفتر کل هنگام سررسید</strong>
-              در صورت فعال بودن، هنگام باز کردن برنامه، نوبت‌های سررسیدشده بدون ایجاد تکراری به‌صورت خودکار ثبت می‌شوند.
-            </span>
-          </label>
+          <div className="flex items-start gap-2 rounded-lg border bm-border p-3">
+            <label className="flex flex-1 items-start gap-2.5 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={formAutoRecord}
+                onChange={(e) => setFormAutoRecord(e.target.checked)}
+                className="mt-0.5 h-4 w-4 accent-[var(--bm-primary)]"
+              />
+              <span className="text-xs leading-5 bm-text-muted">
+                <strong className="block font-medium bm-text">ثبت خودکار در دفتر کل هنگام سررسید</strong>
+                در صورت فعال بودن، هنگام باز کردن برنامه، نوبت‌های سررسیدشده بدون ایجاد تکراری به‌صورت خودکار ثبت می‌شوند.
+              </span>
+            </label>
+            <HelpTip fieldKey="rec.autoRecord" className="mt-0.5" />
+          </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium bm-text">توضیحات (اختیاری — رمزنگاری محلی)</label>
+            <div className="mb-1.5 flex items-center gap-1.5">
+              <label className="text-xs font-medium bm-text">توضیحات (اختیاری — رمزنگاری محلی)</label>
+              <HelpTip fieldKey="rec.description" />
+            </div>
             <input
               type="text"
               maxLength={500}

@@ -1,6 +1,7 @@
 import { Lock, Moon, Palette, ShieldCheck, Sun } from 'lucide-react';
 import { getShirazTheme } from '../../config/shirazThemes';
 import { useBankManager } from '../../context/BankManagerContext';
+import { HelpTip } from '../ui/HelpTip';
 import { PWAInstallButton } from '../ui/PWAInstallButton';
 import { PWAOfflinePanel } from '../ui/PWAOfflinePanel';
 import { ThemePicker } from '../ui/ThemePicker';
@@ -28,7 +29,10 @@ export function SettingsView({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight bm-text">تنظیمات و امنیت</h1>
+        <div className="flex items-center gap-2">
+          <h1 className="text-xl font-semibold tracking-tight bm-text">تنظیمات و امنیت</h1>
+          <HelpTip sectionKey="settings" variant="section" />
+        </div>
         <p className="mt-1 text-sm bm-text-muted">
           تنظیمات نمایش محلی، وضعیت رمزنگاری مرورگر و وضعیت مجوز آفلاین.
         </p>
@@ -37,7 +41,10 @@ export function SettingsView({
       <section className="divide-y bm-divider rounded-xl border bm-surface">
         <div className="flex flex-col gap-3 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm font-medium bm-text">واحد پول نمایشی</p>
+            <div className="flex items-center gap-1.5">
+              <p className="text-sm font-medium bm-text">واحد پول نمایشی</p>
+              <HelpTip fieldKey="settings.currency" />
+            </div>
             <p className="text-xs bm-text-muted">
               ذخیره‌سازی داخلی همیشه به صورت عدد صحیح ریال (IRR) انجام می‌شود. در حالت تومان، مقادیر غیرمضرب ۱۰ بدون گرد کردن به ریال نمایش داده می‌شوند.
             </p>
@@ -66,7 +73,10 @@ export function SettingsView({
 
         <div className="flex flex-col gap-3 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm font-medium bm-text">تقویم نمایشی</p>
+            <div className="flex items-center gap-1.5">
+              <p className="text-sm font-medium bm-text">تقویم نمایشی</p>
+              <HelpTip fieldKey="settings.calendar" />
+            </div>
             <p className="text-xs bm-text-muted">
               تمامی تاریخ‌ها در دیتابیس به صورت استاندارد ISO 8601 ذخیره می‌شوند.
             </p>
@@ -107,6 +117,7 @@ export function SettingsView({
               <h2 className="text-sm font-semibold bm-text">
                 پالت رنگ و تم (پارسه و باغ‌های تاریخی شیراز)
               </h2>
+              <HelpTip fieldKey="settings.theme" />
             </div>
             <p className="mt-1 text-xs bm-text-muted">
               هر تم در دو حالت روشن (روز) و تاریک (شب) طراحی شده و فقط به عنوان ترجیح ظاهری ذخیره می‌شود.

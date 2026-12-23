@@ -18,6 +18,7 @@ import type {
 import { WebCryptoEd25519LicenseVerifier } from '@bank-manager/security';
 import { useBankManager } from '../../context/BankManagerContext';
 import { formatDateForSettings } from '../../utils/format';
+import { HelpTip } from '../ui/HelpTip';
 import { PhoneVerificationCard } from '../ui/PhoneVerificationCard';
 
 const LICENSE_STATUS_LABEL_FA = {
@@ -281,7 +282,10 @@ export function AuthLicenseView() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight bm-text">حساب کاربری و لایسنس آفلاین</h1>
+        <div className="flex items-center gap-2">
+          <h1 className="text-xl font-semibold tracking-tight bm-text">حساب کاربری و لایسنس آفلاین</h1>
+          <HelpTip sectionKey="license" variant="section" />
+        </div>
         <p className="mt-1 text-sm bm-text-muted">
           سرور فقط هویت حساب، دستگاه‌های ثبت‌شده و امضای دیجیتال <span className="font-mono">Ed25519</span> لایسنس را نگهداری می‌کند؛ هیچ پیامک یا داده مالی ارسال نمی‌شود.
         </p>
@@ -443,7 +447,10 @@ export function AuthLicenseView() {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium bm-text-muted">ایمیل</label>
+                <div className="mb-1 flex items-center gap-1.5">
+                  <label className="text-xs font-medium bm-text-muted">ایمیل</label>
+                  <HelpTip fieldKey="auth.email" />
+                </div>
                 <input
                   type="email"
                   required
@@ -456,9 +463,12 @@ export function AuthLicenseView() {
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium bm-text-muted">
-                  رمز عبور {authMode === 'register' ? '(حداقل ۱۰ کاراکتر)' : ''}
-                </label>
+                <div className="mb-1 flex items-center gap-1.5">
+                  <label className="text-xs font-medium bm-text-muted">
+                    رمز عبور {authMode === 'register' ? '(حداقل ۱۰ کاراکتر)' : ''}
+                  </label>
+                  <HelpTip fieldKey="auth.password" />
+                </div>
                 <input
                   type="password"
                   required
@@ -473,9 +483,12 @@ export function AuthLicenseView() {
               {authMode === 'register' && (
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-xs font-medium bm-text-muted">
-                      نام نمایشی (اختیاری)
-                    </label>
+                    <div className="mb-1 flex items-center gap-1.5">
+                      <label className="text-xs font-medium bm-text-muted">
+                        نام نمایشی (اختیاری)
+                      </label>
+                      <HelpTip fieldKey="auth.displayName" />
+                    </div>
                     <input
                       type="text"
                       value={displayName}
@@ -484,9 +497,12 @@ export function AuthLicenseView() {
                     />
                   </div>
                   <div>
-                    <label className="mb-1 block text-xs font-medium bm-text-muted">
-                      شماره موبایل (اختیاری)
-                    </label>
+                    <div className="mb-1 flex items-center gap-1.5">
+                      <label className="text-xs font-medium bm-text-muted">
+                        شماره موبایل (اختیاری)
+                      </label>
+                      <HelpTip fieldKey="auth.phone" />
+                    </div>
                     <input
                       type="tel"
                       value={phoneNumber}
@@ -604,15 +620,18 @@ export function AuthLicenseView() {
             <div className="mt-4 space-y-4">
               <form
                 onSubmit={(e) => void handleRegisterCurrentDevice(e)}
-                className="flex flex-col gap-2 sm:flex-row"
+                className="flex flex-col gap-2 sm:flex-row sm:items-center"
               >
-                <input
-                  type="text"
-                  value={deviceLabel}
-                  onChange={(e) => setDeviceLabel(e.target.value)}
-                  placeholder="نام دستگاه (مثال: مرورگر دفتر)"
-                  className="flex-1 rounded-lg border bm-input px-3 py-2 text-sm"
-                />
+                <div className="flex flex-1 items-center gap-2">
+                  <input
+                    type="text"
+                    value={deviceLabel}
+                    onChange={(e) => setDeviceLabel(e.target.value)}
+                    placeholder="نام دستگاه (مثال: مرورگر دفتر)"
+                    className="flex-1 rounded-lg border bm-input px-3 py-2 text-sm"
+                  />
+                  <HelpTip fieldKey="auth.deviceLabel" />
+                </div>
                 <button
                   type="submit"
                   disabled={devicesBusy}

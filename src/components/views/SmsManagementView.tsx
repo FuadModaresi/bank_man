@@ -1,6 +1,7 @@
 import { Smartphone } from 'lucide-react';
 import { getRegisteredBankParsers } from '@bank-manager/parser';
 import { useBankManager } from '../../context/BankManagerContext';
+import { HelpTip } from '../ui/HelpTip';
 
 export function SmsManagementView() {
   const { banks, rawSmsMessages, smsCapabilities, smsQueueStatus } = useBankManager();
@@ -12,7 +13,10 @@ export function SmsManagementView() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight bm-text">مدیریت پیامک بانکی</h1>
+        <div className="flex items-center gap-2">
+          <h1 className="text-xl font-semibold tracking-tight bm-text">مدیریت پیامک بانکی</h1>
+          <HelpTip sectionKey="sms" variant="section" />
+        </div>
         <p className="mt-1 text-sm bm-text-muted">
           وضعیت واقعی دسترسی پیامک در پلتفرم فعلی، سرشماره‌های بانکی تعریف‌شده و صف پردازش محلی.
         </p>

@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { BadgeCheck, Phone, Send, ShieldAlert, Smartphone } from 'lucide-react';
 import type { UserAccountProfile } from '@bank-manager/types';
 import { useBankManager } from '../../context/BankManagerContext';
+import { HelpTip } from './HelpTip';
 
 type SmsGatewayProvider = 'console' | 'kavenegar' | 'smsir' | 'mellipayamak' | 'twilio' | 'disabled';
 
@@ -249,12 +250,15 @@ export function PhoneVerificationCard() {
         {/* Step 1 — request code */}
         <form onSubmit={(e) => void handleRequestOtp(e)} className="space-y-3">
           <div>
-            <label
-              htmlFor="phone-verification-number"
-              className="mb-1 block text-xs font-medium bm-text-muted"
-            >
-              شماره موبایل (۱)
-            </label>
+            <div className="mb-1 flex items-center gap-1.5">
+              <label
+                htmlFor="phone-verification-number"
+                className="text-xs font-medium bm-text-muted"
+              >
+                شماره موبایل (۱)
+              </label>
+              <HelpTip fieldKey="otp.phoneNumber" />
+            </div>
             <div className="flex flex-col gap-2 sm:flex-row">
               <input
                 id="phone-verification-number"
@@ -291,12 +295,15 @@ export function PhoneVerificationCard() {
         {/* Step 2 — verify code */}
         <form onSubmit={(e) => void handleVerifyOtp(e)} className="space-y-3">
           <div>
-            <label
-              htmlFor="phone-verification-code"
-              className="mb-1 block text-xs font-medium bm-text-muted"
-            >
-              کد تأیید ۶ رقمی (۲)
-            </label>
+            <div className="mb-1 flex items-center gap-1.5">
+              <label
+                htmlFor="phone-verification-code"
+                className="text-xs font-medium bm-text-muted"
+              >
+                کد تأیید ۶ رقمی (۲)
+              </label>
+              <HelpTip fieldKey="otp.code" />
+            </div>
             <div className="flex flex-col gap-2 sm:flex-row">
               <input
                 id="phone-verification-code"

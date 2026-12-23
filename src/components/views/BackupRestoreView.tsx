@@ -13,6 +13,7 @@ import {
 } from '@bank-manager/backup';
 import { useBankManager } from '../../context/BankManagerContext';
 import { formatDateForSettings } from '../../utils/format';
+import { HelpTip } from '../ui/HelpTip';
 
 export function BackupRestoreView() {
   const { adapter, backupHistory, settings, refreshAll, notify } = useBankManager();
@@ -155,7 +156,10 @@ export function BackupRestoreView() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold tracking-tight bm-text">پشتیبان‌گیری و بازیابی</h1>
+        <div className="flex items-center gap-2">
+          <h1 className="text-xl font-semibold tracking-tight bm-text">پشتیبان‌گیری و بازیابی</h1>
+          <HelpTip sectionKey="backup" variant="section" />
+        </div>
         <p className="mt-1 text-sm bm-text-muted">
           فایل‌های <span className="font-mono">{BMBACKUP_FILE_EXTENSION}</span> با مشتق‌سازی کلید{' '}
           <span className="font-mono">Argon2id</span> و رمزنگاری احرازشده <span className="font-mono">AES-256-GCM</span> ساخته می‌شوند. کلید دیتابیس دستگاه هرگز صادر نمی‌شود.
@@ -175,9 +179,12 @@ export function BackupRestoreView() {
 
           <form onSubmit={(e) => void handleExport(e)} className="mt-4 space-y-4">
             <div>
-              <label className="mb-1 block text-xs font-medium bm-text-muted">
-                رمز فایل پشتیبان (حداقل ۸ کاراکتر)
-              </label>
+              <div className="mb-1 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text-muted">
+                  رمز فایل پشتیبان (حداقل ۸ کاراکتر)
+                </label>
+                <HelpTip fieldKey="backup.exportPassword" />
+              </div>
               <input
                 type="password"
                 required
@@ -200,15 +207,18 @@ export function BackupRestoreView() {
               />
             </div>
 
-            <label className="flex cursor-pointer items-center gap-2 text-xs bm-text-muted">
-              <input
-                type="checkbox"
-                checked={includeRawSms}
-                onChange={(e) => setIncludeRawSms(e.target.checked)}
-                className="h-4 w-4 rounded border-[var(--bm-border-strong)] accent-[var(--bm-primary)]"
-              />
-              <span>شامل شدن پیامک‌های خام (به صورت پیش‌فرض غیرفعال است)</span>
-            </label>
+            <div className="flex items-center gap-2">
+              <label className="flex cursor-pointer items-center gap-2 text-xs bm-text-muted">
+                <input
+                  type="checkbox"
+                  checked={includeRawSms}
+                  onChange={(e) => setIncludeRawSms(e.target.checked)}
+                  className="h-4 w-4 rounded border-[var(--bm-border-strong)] accent-[var(--bm-primary)]"
+                />
+                <span>شامل شدن پیامک‌های خام (به صورت پیش‌فرض غیرفعال است)</span>
+              </label>
+              <HelpTip fieldKey="backup.includeRawSms" />
+            </div>
 
             {exportError && (
               <p className="rounded-lg border bm-negative-soft px-3 py-2 text-xs">
@@ -238,7 +248,10 @@ export function BackupRestoreView() {
 
           <div className="mt-4 space-y-4">
             <div>
-              <label className="mb-1 block text-xs font-medium bm-text-muted">انتخاب فایل .bmbackup</label>
+              <div className="mb-1 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text-muted">انتخاب فایل .bmbackup</label>
+                <HelpTip fieldKey="backup.importFile" />
+              </div>
               <input
                 type="file"
                 accept=".bmbackup,.json"
@@ -253,7 +266,10 @@ export function BackupRestoreView() {
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium bm-text-muted">رمز فایل پشتیبان</label>
+              <div className="mb-1 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text-muted">رمز فایل پشتیبان</label>
+                <HelpTip fieldKey="backup.importPassword" />
+              </div>
               <input
                 type="password"
                 value={importPassword}
@@ -263,25 +279,28 @@ export function BackupRestoreView() {
               />
             </div>
 
-            <div className="flex gap-1 rounded-lg bm-seg-track p-1">
-              <button
-                type="button"
-                onClick={() => setRestoreMode('MERGE')}
-                className={`flex-1 rounded-md py-1.5 text-xs font-medium ${
-                  restoreMode === 'MERGE' ? 'bm-seg-active' : 'bm-seg-idle'
-                }`}
-              >
-                ادغام (Merge)
-              </button>
-              <button
-                type="button"
-                onClick={() => setRestoreMode('REPLACE')}
-                className={`flex-1 rounded-md py-1.5 text-xs font-medium ${
-                  restoreMode === 'REPLACE' ? 'bm-seg-active' : 'bm-seg-idle'
-                }`}
-              >
-                جایگزینی کامل (Replace)
-              </button>
+            <div className="flex items-center gap-2">
+              <div className="flex flex-1 gap-1 rounded-lg bm-seg-track p-1">
+                <button
+                  type="button"
+                  onClick={() => setRestoreMode('MERGE')}
+                  className={`flex-1 rounded-md py-1.5 text-xs font-medium ${
+                    restoreMode === 'MERGE' ? 'bm-seg-active' : 'bm-seg-idle'
+                  }`}
+                >
+                  ادغام (Merge)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRestoreMode('REPLACE')}
+                  className={`flex-1 rounded-md py-1.5 text-xs font-medium ${
+                    restoreMode === 'REPLACE' ? 'bm-seg-active' : 'bm-seg-idle'
+                  }`}
+                >
+                  جایگزینی کامل (Replace)
+                </button>
+              </div>
+              <HelpTip fieldKey="backup.restoreMode" />
             </div>
 
             <div className="flex flex-wrap gap-2">

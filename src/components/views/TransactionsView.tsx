@@ -15,6 +15,7 @@ import {
 } from '../../utils/format';
 import { ConfirmDialog } from '../ui/ConfirmDialog';
 import { DateRangePicker } from '../ui/DateRangePicker';
+import { HelpTip } from '../ui/HelpTip';
 import { Modal } from '../ui/Modal';
 
 type TypeFilter = 'ALL' | TransactionType;
@@ -251,7 +252,10 @@ export function TransactionsView({
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight bm-text">تراکنش‌ها</h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-xl font-semibold tracking-tight bm-text">تراکنش‌ها</h1>
+            <HelpTip sectionKey="transactions" variant="section" />
+          </div>
           <p className="mt-1 text-sm bm-text-muted">
             تمامی ثبت‌ها، ویرایش‌ها و حذف‌های نرم همراه با تاریخچه ممیزی در دیتابیس رمزنگاری‌شده ذخیره می‌شوند.
           </p>
@@ -284,15 +288,18 @@ export function TransactionsView({
             ))}
           </div>
 
-          <div className="relative w-full sm:w-64">
-            <Search className="pointer-events-none absolute right-3 top-2.5 h-4 w-4 bm-text-subtle" />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="جستجو در شرح یا شماره پیگیری..."
-              className="w-full rounded-lg border bm-input py-2 pr-9 pl-3 text-sm"
-            />
+          <div className="flex w-full items-center gap-2 sm:w-auto">
+            <div className="relative flex-1 sm:w-64">
+              <Search className="pointer-events-none absolute right-3 top-2.5 h-4 w-4 bm-text-subtle" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="جستجو در شرح یا شماره پیگیری..."
+                className="w-full rounded-lg border bm-input py-2 pr-9 pl-3 text-sm"
+              />
+            </div>
+            <HelpTip fieldKey="tx.search" />
           </div>
         </div>
 
@@ -328,15 +335,20 @@ export function TransactionsView({
               ))}
           </select>
 
-          <DateRangePicker
-            fromDate={fromDate}
-            toDate={toDate}
-            calendarSystem={settings.calendarSystem}
-            onChange={({ fromDate: nextFrom, toDate: nextTo }) => {
-              setFromDate(nextFrom);
-              setToDate(nextTo);
-            }}
-          />
+          <div className="flex items-center gap-2">
+            <div className="min-w-0 flex-1">
+              <DateRangePicker
+                fromDate={fromDate}
+                toDate={toDate}
+                calendarSystem={settings.calendarSystem}
+                onChange={({ fromDate: nextFrom, toDate: nextTo }) => {
+                  setFromDate(nextFrom);
+                  setToDate(nextTo);
+                }}
+              />
+            </div>
+            <HelpTip fieldKey="tx.dateRange" />
+          </div>
         </div>
       </section>
 
@@ -450,31 +462,37 @@ export function TransactionsView({
       >
         <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
           {editingTx === null && (
-            <div className="flex gap-1 rounded-lg bm-seg-track p-1">
-              <button
-                type="button"
-                onClick={() => setEntryMode('SINGLE')}
-                className={`flex-1 rounded-md py-1.5 text-xs font-medium ${
-                  entryMode === 'SINGLE' ? 'bm-seg-active' : 'bm-seg-idle'
-                }`}
-              >
-                تراکنش عادی
-              </button>
-              <button
-                type="button"
-                onClick={() => setEntryMode('TRANSFER')}
-                className={`flex-1 rounded-md py-1.5 text-xs font-medium ${
-                  entryMode === 'TRANSFER' ? 'bm-seg-active' : 'bm-seg-idle'
-                }`}
-              >
-                انتقال بین‌حسابی
-              </button>
+            <div className="flex items-center gap-2">
+              <div className="flex flex-1 gap-1 rounded-lg bm-seg-track p-1">
+                <button
+                  type="button"
+                  onClick={() => setEntryMode('SINGLE')}
+                  className={`flex-1 rounded-md py-1.5 text-xs font-medium ${
+                    entryMode === 'SINGLE' ? 'bm-seg-active' : 'bm-seg-idle'
+                  }`}
+                >
+                  تراکنش عادی
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEntryMode('TRANSFER')}
+                  className={`flex-1 rounded-md py-1.5 text-xs font-medium ${
+                    entryMode === 'TRANSFER' ? 'bm-seg-active' : 'bm-seg-idle'
+                  }`}
+                >
+                  انتقال بین‌حسابی
+                </button>
+              </div>
+              <HelpTip fieldKey="tx.mode" />
             </div>
           )}
 
           {entryMode === 'SINGLE' && editingTx?.type !== 'TRANSFER' && (
             <div>
-              <label className="mb-1 block text-xs font-medium bm-text-muted">نوع تراکنش</label>
+              <div className="mb-1 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text-muted">نوع تراکنش</label>
+                <HelpTip fieldKey="tx.type" />
+              </div>
               <select
                 value={formType}
                 onChange={(e) => setFormType(e.target.value as Exclude<TransactionType, 'TRANSFER'>)}
@@ -490,9 +508,12 @@ export function TransactionsView({
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-medium bm-text-muted">
-                {entryMode === 'TRANSFER' ? 'حساب مبدا' : 'حساب بانکی'}
-              </label>
+              <div className="mb-1 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text-muted">
+                  {entryMode === 'TRANSFER' ? 'حساب مبدا' : 'حساب بانکی'}
+                </label>
+                <HelpTip fieldKey="tx.account" />
+              </div>
               <select
                 value={formAccountId || activeAccounts[0]?.id || ''}
                 onChange={(e) => setFormAccountId(e.target.value)}
@@ -509,7 +530,10 @@ export function TransactionsView({
 
             {entryMode === 'TRANSFER' ? (
               <div>
-                <label className="mb-1 block text-xs font-medium bm-text-muted">حساب مقصد</label>
+                <div className="mb-1 flex items-center gap-1.5">
+                  <label className="text-xs font-medium bm-text-muted">حساب مقصد</label>
+                  <HelpTip fieldKey="tx.toAccount" />
+                </div>
                 <select
                   value={formToAccountId}
                   onChange={(e) => setFormToAccountId(e.target.value)}
@@ -525,7 +549,10 @@ export function TransactionsView({
               </div>
             ) : (
               <div>
-                <label className="mb-1 block text-xs font-medium bm-text-muted">دسته‌بندی</label>
+                <div className="mb-1 flex items-center gap-1.5">
+                  <label className="text-xs font-medium bm-text-muted">دسته‌بندی</label>
+                  <HelpTip fieldKey="tx.category" />
+                </div>
                 <select
                   value={formCategoryId}
                   onChange={(e) => setFormCategoryId(e.target.value)}
@@ -546,7 +573,10 @@ export function TransactionsView({
 
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="sm:col-span-2">
-              <label className="mb-1 block text-xs font-medium bm-text-muted">مبلغ (عدد صحیح)</label>
+              <div className="mb-1 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text-muted">مبلغ (عدد صحیح)</label>
+                <HelpTip fieldKey="tx.amount" />
+              </div>
               <input
                 type="text"
                 inputMode="numeric"
@@ -557,7 +587,10 @@ export function TransactionsView({
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium bm-text-muted">واحد پول</label>
+              <div className="mb-1 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text-muted">واحد پول</label>
+                <HelpTip fieldKey="tx.currency" />
+              </div>
               <select
                 value={formCurrency}
                 onChange={(e) => setFormCurrency(e.target.value as CurrencyCode)}
@@ -571,7 +604,10 @@ export function TransactionsView({
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-medium bm-text-muted">تاریخ و زمان</label>
+              <div className="mb-1 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text-muted">تاریخ و زمان</label>
+                <HelpTip fieldKey="tx.datetime" />
+              </div>
               <input
                 type="datetime-local"
                 value={formDateTime}
@@ -581,7 +617,10 @@ export function TransactionsView({
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium bm-text-muted">شماره پیگیری (اختیاری)</label>
+              <div className="mb-1 flex items-center gap-1.5">
+                <label className="text-xs font-medium bm-text-muted">شماره پیگیری (اختیاری)</label>
+                <HelpTip fieldKey="tx.reference" />
+              </div>
               <input
                 type="text"
                 value={formReference}
@@ -594,7 +633,10 @@ export function TransactionsView({
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium bm-text-muted">توضیحات (رمزنگاری‌شده در دستگاه)</label>
+            <div className="mb-1 flex items-center gap-1.5">
+              <label className="text-xs font-medium bm-text-muted">توضیحات (رمزنگاری‌شده در دستگاه)</label>
+              <HelpTip fieldKey="tx.description" />
+            </div>
             <input
               type="text"
               value={formDescription}

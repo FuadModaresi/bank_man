@@ -8,6 +8,7 @@ import {
   summarizeByMonthIrr,
 } from '@bank-manager/core';
 import { useBankManager } from '../../context/BankManagerContext';
+import { HelpTip } from '../ui/HelpTip';
 import {
   extractMonthKey,
   formatDateForSettings,
@@ -76,7 +77,10 @@ export function DashboardView({ onOpenNewTransaction, onNavigate }: DashboardVie
     <div className="space-y-8">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight bm-text">داشبورد مالی</h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-xl font-semibold tracking-tight bm-text">داشبورد مالی</h1>
+            <HelpTip sectionKey="dashboard" variant="section" />
+          </div>
           <p className="mt-1 text-sm bm-text-muted">
             تمامی ارقام مستقیماً از دیتابیس محلی دستگاه محاسبه می‌شوند و انتقال‌های داخلی از درآمد و هزینه کسر شده‌اند.
           </p>

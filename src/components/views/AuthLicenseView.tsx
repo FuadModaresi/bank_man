@@ -18,6 +18,7 @@ import type {
 import { WebCryptoEd25519LicenseVerifier } from '@bank-manager/security';
 import { useBankManager } from '../../context/BankManagerContext';
 import { formatDateForSettings } from '../../utils/format';
+import { PhoneVerificationCard } from '../ui/PhoneVerificationCard';
 
 const LICENSE_STATUS_LABEL_FA = {
   ACTIVE: 'معتبر و فعال (امضای آفلاین تأیید شده)',
@@ -661,6 +662,8 @@ export function AuthLicenseView() {
           )}
         </section>
       </div>
+
+      {sessionUser !== null && <PhoneVerificationCard />}
     </div>
   );
 }

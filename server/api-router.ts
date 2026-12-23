@@ -7,6 +7,8 @@ import {
   loginRequestSchema,
   registerDeviceRequestSchema,
   registerUserRequestSchema,
+  requestPhoneOtpRequestSchema,
+  verifyPhoneOtpRequestSchema,
 } from '../packages/validation/src/schemas.ts';
 import {
   findForbiddenFinancialField,
@@ -19,6 +21,12 @@ import {
   SessionTokenService,
   verifyPassword,
 } from './crypto.ts';
+import {
+  createSmsGatewayFromEnv,
+  maskPhoneNumber,
+  OtpService,
+  type SmsGateway,
+} from './sms-gateway/index.ts';
 
 interface AuthenticatedRequest extends Request {
   auth?: {
@@ -36,12 +44,25 @@ export interface ApiRouterDependencies {
   readonly store?: MinimalAuthLicenseStore;
   readonly sessions?: SessionTokenService;
   readonly signer?: Ed25519LicenseSigner;
+  /** Optional override for tests; defaults to `createSmsGatewayFromEnv()`. */
+  readonly smsGateway?: SmsGateway;
+  /** Optional override for tests; defaults to an `OtpService` backed by `smsGateway`. */
+  readonly otpService?: OtpService;
+  /** Optional clock override for deterministic OTP expiry tests. */
+  readonly now?: (() => number) | undefined;
 }
 
 export function createApiRouter(deps: ApiRouterDependencies = {}) {
   const store = deps.store ?? new MinimalAuthLicenseStore();
   const sessions = deps.sessions ?? new SessionTokenService();
   const signer = deps.signer ?? new Ed25519LicenseSigner();
+  const smsGateway = deps.smsGateway ?? createSmsGatewayFromEnv();
+  const otpService =
+    deps.otpService ??
+    new OtpService({
+      gateway: smsGateway,
+      ...(deps.now !== undefined ? { now: deps.now } : {}),
+    });
   const router = express.Router();
 
   // Security headers + strict no-cache on identity/license API responses
@@ -147,7 +168,16 @@ export function createApiRouter(deps: ApiRouterDependencies = {}) {
       service: 'bank-manager-identity-license',
       storesFinancialData: false,
       signingAlgorithm: 'Ed25519',
+      smsGateway: {
+        provider: smsGateway.providerId,
+        configured: smsGateway.configured,
+      },
     });
+  });
+
+  // Safe-to-expose SMS gateway metadata (no secrets, no phone numbers).
+  router.get('/sms-gateway/status', (_req: Request, res: Response) => {
+    res.json(otpService.getPublicStatus());
   });
 
   // Exposes ONLY the public SPKI verification key — private signing key never leaves server
@@ -274,6 +304,114 @@ export function createApiRouter(deps: ApiRouterDependencies = {}) {
   router.post('/auth/logout', requireAuth, (_req: AuthenticatedRequest, res: Response) => {
     res.json({ ok: true });
   });
+
+  // -------------------------------------------------------------------------
+  // Phone verification via SMS gateway (OTP). Identity metadata only — no
+  // financial fields are accepted here (global forbidden-field guard applies).
+  // -------------------------------------------------------------------------
+
+  router.post(
+    '/auth/phone/request-otp',
+    authRateLimit,
+    requireAuth,
+    async (req: AuthenticatedRequest, res: Response) => {
+      const parsed = requestPhoneOtpRequestSchema.safeParse(req.body ?? {});
+      if (!parsed.success) {
+        res.status(400).json({
+          error: 'VALIDATION_ERROR',
+          message: parsed.error.issues[0]?.message ?? 'شماره موبایل نامعتبر است.',
+        });
+        return;
+      }
+
+      const user = store.findUserById(req.auth!.accountId);
+      if (user === null) {
+        res.status(404).json({ error: 'NOT_FOUND', message: 'کاربر یافت نشد.' });
+        return;
+      }
+
+      const candidatePhone = parsed.data.phoneNumber ?? user.phoneNumber;
+      if (candidatePhone === undefined) {
+        res.status(400).json({
+          error: 'PHONE_NUMBER_REQUIRED',
+          message: 'برای دریافت کد تأیید، شماره موبایل را وارد کنید.',
+        });
+        return;
+      }
+
+      const result = await otpService.requestOtp({
+        accountId: user.id,
+        phoneNumber: candidatePhone,
+      });
+
+      if (!result.ok) {
+        if (result.retryAfterSeconds !== undefined) {
+          res.setHeader('Retry-After', String(result.retryAfterSeconds));
+        }
+        res.status(result.status).json({
+          error: result.errorCode,
+          message: result.message,
+          ...(result.retryAfterSeconds !== undefined
+            ? { retryAfterSeconds: result.retryAfterSeconds }
+            : {}),
+        });
+        return;
+      }
+
+      res.json({
+        ok: true,
+        maskedPhone: maskPhoneNumber(result.phoneNumber),
+        expiresAt: result.expiresAt,
+        resendAfterSeconds: result.resendAfterSeconds,
+        provider: result.provider,
+        ...(result.devCode !== undefined ? { devCode: result.devCode } : {}),
+      });
+    },
+  );
+
+  router.post(
+    '/auth/phone/verify-otp',
+    authRateLimit,
+    requireAuth,
+    (req: AuthenticatedRequest, res: Response) => {
+      const parsed = verifyPhoneOtpRequestSchema.safeParse(req.body ?? {});
+      if (!parsed.success) {
+        res.status(400).json({
+          error: 'VALIDATION_ERROR',
+          message: parsed.error.issues[0]?.message ?? 'کد تأیید باید ۶ رقم باشد.',
+        });
+        return;
+      }
+
+      const result = otpService.verifyOtp({
+        accountId: req.auth!.accountId,
+        code: parsed.data.code,
+      });
+
+      if (!result.ok) {
+        res.status(result.status).json({
+          error: result.errorCode,
+          message: result.message,
+          ...(result.remainingAttempts !== undefined
+            ? { remainingAttempts: result.remainingAttempts }
+            : {}),
+        });
+        return;
+      }
+
+      const updatedUser = store.updateUserPhoneVerification(
+        req.auth!.accountId,
+        result.phoneNumber,
+        new Date().toISOString(),
+      );
+      if (updatedUser === null) {
+        res.status(404).json({ error: 'NOT_FOUND', message: 'کاربر یافت نشد.' });
+        return;
+      }
+
+      res.json({ ok: true, user: updatedUser });
+    },
+  );
 
   router.get('/devices', requireAuth, (req: AuthenticatedRequest, res: Response) => {
     const devices = store.listAllDevicesByAccount(req.auth!.accountId);

@@ -158,6 +158,28 @@ export class MinimalAuthLicenseStore {
     return this.users.get(id) ?? null;
   }
 
+  /**
+   * Marks a user's phone number as verified after a successful OTP check.
+   * Only identity metadata is persisted — never OTP codes or financial data.
+   */
+  updateUserPhoneVerification(
+    accountId: string,
+    phoneNumber: string,
+    verifiedAtIso: string,
+  ): UserAccountProfile | null {
+    const existing = this.users.get(accountId);
+    if (existing === undefined) return null;
+    const updated: StoredServerUser = {
+      ...existing,
+      phoneNumber,
+      phoneVerified: true,
+      updatedAt: verifiedAtIso,
+    };
+    this.users.set(accountId, updated);
+    this.persistToDisk();
+    return toPublicUserProfile(updated);
+  }
+
   createUser(user: StoredServerUser): void {
     const normalizedEmail = user.email.toLowerCase();
     if (this.userIdByEmail.has(normalizedEmail)) {

@@ -196,6 +196,42 @@ export const backupHeaderSchema = z.object({
   includesRawSms: z.boolean(),
 });
 
+// ---------------------------------------------------------------------------
+// SMS Gateway — Phone OTP Verification (Phase 10)
+// ---------------------------------------------------------------------------
+
+const PERSIAN_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+const ARABIC_INDIC_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+
+/** Accepts Iranian local (09xxxxxxxxx) or E.164-style (+989xxxxxxxxx / +1415...) numbers. */
+export const phoneNumberSchema = z
+  .string()
+  .trim()
+  .transform((value) =>
+    value
+      .replace(/[۰-۹]/g, (ch) => String(PERSIAN_DIGITS.indexOf(ch)))
+      .replace(/[٠-٩]/g, (ch) => String(ARABIC_INDIC_DIGITS.indexOf(ch))),
+  )
+  .pipe(z.string().regex(/^\+?[0-9]{10,15}$/, 'شماره تماس معتبر نیست.'));
+
+export const otpCodeSchema = z
+  .string()
+  .trim()
+  .regex(/^[0-9]{6}$/, 'کد تأیید باید ۶ رقم باشد.');
+
+export const requestPhoneOtpRequestSchema = z
+  .object({
+    /** Optional when the account already has a phone number saved. */
+    phoneNumber: phoneNumberSchema.optional(),
+  })
+  .strict();
+
+export const verifyPhoneOtpRequestSchema = z
+  .object({
+    code: otpCodeSchema,
+  })
+  .strict();
+
 // Phase 8 — Minimal Auth, Device Registration & Ed25519 License Schemas
 
 export const subscriptionTierSchema = z.enum(['FREE', 'PRO', 'BUSINESS']);
@@ -237,11 +273,7 @@ export const registerUserRequestSchema = z
       .min(10, 'رمز عبور باید حداقل ۱۰ کاراکتر باشد.')
       .max(128, 'رمز عبور نباید بیش از ۱۲۸ کاراکتر باشد.'),
     displayName: z.string().trim().min(1).max(80).optional(),
-    phoneNumber: z
-      .string()
-      .trim()
-      .regex(/^\+?[0-9]{10,15}$/, 'شماره تماس معتبر نیست.')
-      .optional(),
+    phoneNumber: phoneNumberSchema.optional(),
   })
   .strict();
 
